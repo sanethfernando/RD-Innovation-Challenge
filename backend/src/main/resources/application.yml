@@ -21,6 +21,10 @@ spring:
   jackson:
     deserialization:
       fail-on-null-for-primitives: false   # optional flags like "force" may be omitted; missing numbers reach @Min checks
+auth:
+  # No email server in this local demo: the forgot-password response carries the reset token.
+  # Set AUTH_EXPOSE_RESET_TOKEN=false anywhere real email delivery exists.
+  expose-reset-token: ${AUTH_EXPOSE_RESET_TOKEN:true}
 llm:
   chat-url: ${LLM_CHAT_URL:}
   model: gemma4:26b

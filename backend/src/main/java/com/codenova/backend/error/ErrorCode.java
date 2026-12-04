@@ -4,7 +4,9 @@ package com.codenova.backend.error;
 public enum ErrorCode {
     VALIDATION_ERROR(400),
     NOT_FOUND(404),
+    UNAUTHORIZED(401),
     DOCUMENT_IN_USE(409),
+    EMAIL_TAKEN(409),
     FILE_TOO_LARGE(413),
     INVALID_FILE(415),
     EMPTY_TEXT(422),
