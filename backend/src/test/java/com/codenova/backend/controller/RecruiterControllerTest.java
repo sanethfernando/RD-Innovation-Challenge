@@ -41,6 +41,12 @@ class RecruiterControllerTest {
     @MockitoBean
     GraphService graphs;
 
+    @MockitoBean
+    com.codenova.backend.auth.AuthService auth;
+
+    @MockitoBean
+    com.codenova.backend.auth.HistoryService history;
+
     private static EvaluationResponse response() {
         Map<String, Boolean> has = new LinkedHashMap<>();
         has.put("doc_a", true);

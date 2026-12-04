@@ -1,5 +1,10 @@
 package com.codenova.backend.controller;
 
+import com.codenova.backend.auth.AuthService;
+import com.codenova.backend.auth.HistoryService;
+import org.springframework.http.HttpHeaders;
+import org.springframework.web.bind.annotation.RequestHeader;
+
 import com.codenova.backend.dto.applicant.AnalysisRequest;
 import com.codenova.backend.dto.applicant.AnalysisResponse;
 import com.codenova.backend.dto.applicant.RoadmapRequest;
@@ -25,14 +30,23 @@ public class ApplicantController {
     private final GapAnalysisService analyses;
     private final RoadmapService roadmaps;
 
-    public ApplicantController(GapAnalysisService analyses, RoadmapService roadmaps) {
+    private final AuthService auth;
+    private final HistoryService history;
+
+    public ApplicantController(GapAnalysisService analyses, RoadmapService roadmaps, AuthService auth, HistoryService history) {
         this.analyses = analyses;
         this.roadmaps = roadmaps;
+        this.auth = auth;
+        this.history = history;
     }
 
     @PostMapping
-    public ResponseEntity<AnalysisResponse> analyze(@Valid @RequestBody AnalysisRequest request) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(analyses.analyze(request));
+    public ResponseEntity<AnalysisResponse> analyze(@Valid @RequestBody AnalysisRequest request,
+            @RequestHeader(value = HttpHeaders.AUTHORIZATION, required = false) String authorization) {
+        // Logging in is optional; a logged-in user also gets the result in their history.
+        AnalysisResponse response = analyses.analyze(request);
+        history.recordAnalysis(auth.currentUser(authorization), response);
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
     @GetMapping("/{id}")

@@ -43,6 +43,12 @@ class ApplicantControllerTest {
     @MockitoBean
     RoadmapService roadmaps;
 
+    @MockitoBean
+    com.codenova.backend.auth.AuthService auth;
+
+    @MockitoBean
+    com.codenova.backend.auth.HistoryService history;
+
     private static AnalysisResponse response() {
         return new AnalysisResponse("ana_1", "doc_cv", "doc_jd", "Senior Backend Engineer", 54, "Solid Python",
                 List.of(new HaveItem("Python", "skill", "Django", "strong")),
