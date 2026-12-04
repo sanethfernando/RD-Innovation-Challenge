@@ -31,6 +31,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Function;
+import java.util.regex.Pattern;
 
 /**
  * Compares a CV with a JD. The LLM writes the comparison; {@link #reconcile} then makes sure every
@@ -41,6 +42,7 @@ public class GapAnalysisService {
 
     private static final String SKILL = "skill";
     private static final String EXPERIENCE = "experience";
+    private static final Pattern YEARS = Pattern.compile("(?i)\\d.*\\b(years?|yrs?)\\b");
 
     private final DocumentService documents;
     private final ExtractionService extraction;
@@ -136,8 +138,14 @@ public class GapAnalysisService {
             added++;
         }
 
-        out.have().stream().filter(item -> !SKILL.equals(item.type())).forEach(have::add);
-        out.missing().stream().filter(item -> !SKILL.equals(item.type())).forEach(missing::add);
+        out.have().stream()
+                .filter(item -> !SKILL.equals(item.type()) && isRequirement(item.type(), item.requirement()))
+                .forEach(item -> have.add(new HaveItem(wholeNumbers(item.requirement()), item.type(),
+                        item.evidence(), item.strength())));
+        out.missing().stream()
+                .filter(item -> !SKILL.equals(item.type()) && isRequirement(item.type(), item.requirement()))
+                .forEach(item -> missing.add(new MissingItem(wholeNumbers(item.requirement()), item.type(),
+                        item.importance(), item.priority(), wholeNumbers(item.gapDetail()))));
         addExperienceItem(cv, jd, scoring.inField(cv, cvText, jd), have, missing);
 
         if (added > 0) {
@@ -157,6 +165,16 @@ public class GapAnalysisService {
         return items.stream()
                 .filter(item -> SKILL.equals(type.apply(item)) && key.equals(dictionary.normalize(requirement.apply(item))))
                 .findFirst();
+    }
+
+    /** Models sometimes list responsibilities as "experience"; only a number of years counts. */
+    private static boolean isRequirement(String type, String requirement) {
+        return !EXPERIENCE.equals(type) || YEARS.matcher(requirement).find();
+    }
+
+    /** "5.0 years" reads as "5 years". */
+    private static String wholeNumbers(String text) {
+        return text.replaceAll("(\\d+)\\.0\\b", "$1");
     }
 
     /** Years outside the job's field (see {@link ScoringService#inField}) do not meet the requirement. */

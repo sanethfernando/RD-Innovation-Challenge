@@ -187,6 +187,18 @@ class GapAnalysisServiceTest {
     }
 
     @Test
+    void responsibilitiesAreNotCountedAsExperienceRequirements() {
+        model(List.of(new HaveItem("mentor junior engineers", "experience", "Mentored interns", "partial")),
+                List.of(new MissingItem("own deployments", "experience", "required", "medium", "x")));
+
+        AnalysisResponse r = service.analyze(request);
+
+        assertThat(r.have()).extracting(HaveItem::requirement).doesNotContain("mentor junior engineers");
+        assertThat(r.missing()).filteredOn(m -> m.type().equals("experience"))
+                .extracting(MissingItem::requirement).containsExactly("5 years of experience");
+    }
+
+    @Test
     void fallsBackWhenLlmFails() {
         when(llm.callJson(any(), anyString(), any(), anyBoolean()))
                 .thenThrow(new LlmException(LlmException.Kind.UNAVAILABLE, "down", 3));

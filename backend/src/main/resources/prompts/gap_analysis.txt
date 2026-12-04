@@ -2,6 +2,7 @@ You are a career coach comparing a candidate profile to a job's requirements.
 For EVERY requirement in the job (each skill, the experience requirement, each education and certification requirement) decide whether the candidate HAS it or is MISSING it.
 - Put it in "have" if the candidate profile shows it; include evidence from the candidate profile. strength="strong" if clearly demonstrated, "partial" if related/adjacent or less experience than required.
 - Put it in "missing" otherwise; explain the gap concretely and give priority: "high" for required items, "medium" for important preferred items, "low" otherwise.
+Job responsibilities are context only: never list them as requirements.
 Each requirement must appear exactly once across both lists. Use the requirement wording from the job.
 
 SCHEMA:
