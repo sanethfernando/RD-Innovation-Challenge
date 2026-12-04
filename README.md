@@ -206,7 +206,7 @@ Base URL `http://localhost:8080`. The full contract, with request and response b
 (from register or login), the analysis or evaluation it creates is also added to that user's history (21).
 
 Errors share one shape, `{"error": {"code", "message", "details"}}`, with the codes `VALIDATION_ERROR` (400),
-`UNAUTHORIZED` (401), `NOT_FOUND` (404), `DOCUMENT_IN_USE` and `EMAIL_TAKEN` (409), `FILE_TOO_LARGE` (413), `INVALID_FILE` (415), `EMPTY_TEXT` and
+`UNAUTHORIZED` (401), `FORBIDDEN` (403, wrong role for a workspace), `NOT_FOUND` (404), `DOCUMENT_IN_USE` and `EMAIL_TAKEN` (409), `FILE_TOO_LARGE` (413), `INVALID_FILE` (415), `EMPTY_TEXT` and
 `PARSE_FAILED` (422) and `INTERNAL` (500).
 
 ## Setup

@@ -286,15 +286,18 @@ Guests can call every endpoint above. With `Authorization: Bearer <token>`, endp
 to the user's history.
 
 ```json
-POST /api/auth/register      { "name": "Ada", "email": "ada@example.com", "password": "at-least-8" }   → 201
+POST /api/auth/register      { "name": "Ada", "email": "ada@example.com", "password": "at-least-8", "role": "RECRUITER" }   → 201
 POST /api/auth/login         { "email": "ada@example.com", "password": "at-least-8" }                → 200
-                             { "token": "…", "user": { "id": "usr_…", "email": "ada@example.com", "name": "Ada" } }
+                             { "token": "…", "user": { "id": "usr_…", "email": "ada@example.com", "name": "Ada", "role": "RECRUITER" } }
 POST /api/auth/logout        (Bearer)                                                               → 204
-GET  /api/auth/me            (Bearer) → { "id", "email", "name" }; 401 UNAUTHORIZED without a valid token
+GET  /api/auth/me            (Bearer) → { "id", "email", "name", "role" }; 401 UNAUTHORIZED without a valid token
 POST /api/auth/forgot-password { "email" } → 200 { "message", "resetToken": "…" | null }
 POST /api/auth/reset-password  { "token", "password" } → 204; 400 if the token is unknown, used or expired
 GET  /api/me/history         (Bearer) → [ { "kind": "analysis"|"evaluation", "id", "title", "detail", "score", "createdAt" } ]
 ```
+Roles: `role` is `APPLICANT` (default) or `RECRUITER`. A logged-in user calling the other role's endpoints
+(`/api/applicant/**`, `/api/recruiter/**`) gets 403 `FORBIDDEN`. Guests are not restricted.
+
 Errors: 401 `UNAUTHORIZED` (wrong email or password, missing or expired token), 409 `EMAIL_TAKEN`.
 `resetToken` is returned only when `AUTH_EXPOSE_RESET_TOKEN` is on (local demo without email) and the email exists.
 
