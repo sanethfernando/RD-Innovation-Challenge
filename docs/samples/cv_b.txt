@@ -1,0 +1,4 @@
+Candidate B (synthetic sample)
+Full-stack developer with 4 years of experience. Python services and React dashboards. Strong PostgreSQL and REST API work.
+Git and Linux in daily use. Mentored two interns.
+Education: BSc in Information Technology.

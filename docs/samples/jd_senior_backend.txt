@@ -1,0 +1,5 @@
+Senior Backend Engineer (synthetic sample)
+Requirements: 5+ years of backend development. Python, PostgreSQL, REST APIs, Docker and AWS are required.
+BSc in Computer Science or equivalent.
+Preferred: React and Kubernetes.
+Responsibilities: design APIs, own deployments, mentor junior engineers.

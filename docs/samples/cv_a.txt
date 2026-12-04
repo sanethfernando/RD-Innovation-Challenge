@@ -1,0 +1,4 @@
+Candidate A (synthetic sample)
+Backend engineer with 6 years of experience. Built REST APIs in Python and Django. Designed PostgreSQL schemas.
+Used Docker in CI pipelines. Git, Linux, SQL.
+Education: BSc in Computer Science.
