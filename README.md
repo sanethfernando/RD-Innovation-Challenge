@@ -194,9 +194,19 @@ Base URL `http://localhost:8080`. The full contract, with request and response b
 | 12 | GET | `/api/recruiter/evaluations/{id}` | 200 |
 | 13 | POST | `/api/recruiter/evaluations/{id}/graph` | 201 |
 | 14 | GET | `/api/recruiter/evaluations/{id}/graph` | 200 |
+| 15 | POST | `/api/auth/register` | 201 |
+| 16 | POST | `/api/auth/login` | 200 |
+| 17 | POST | `/api/auth/logout` | 204 |
+| 18 | GET | `/api/auth/me` | 200 |
+| 19 | POST | `/api/auth/forgot-password` | 200 |
+| 20 | POST | `/api/auth/reset-password` | 204 |
+| 21 | GET | `/api/me/history` | 200 |
+
+**Accounts are optional.** Endpoints 1–14 work for guests. When a request carries `Authorization: Bearer <token>`
+(from register or login), the analysis or evaluation it creates is also added to that user's history (21).
 
 Errors share one shape, `{"error": {"code", "message", "details"}}`, with the codes `VALIDATION_ERROR` (400),
-`NOT_FOUND` (404), `DOCUMENT_IN_USE` (409), `FILE_TOO_LARGE` (413), `INVALID_FILE` (415), `EMPTY_TEXT` and
+`UNAUTHORIZED` (401), `NOT_FOUND` (404), `DOCUMENT_IN_USE` and `EMAIL_TAKEN` (409), `FILE_TOO_LARGE` (413), `INVALID_FILE` (415), `EMPTY_TEXT` and
 `PARSE_FAILED` (422) and `INTERNAL` (500).
 
 ## Setup
@@ -240,6 +250,7 @@ Put these in `backend/.env` (git-ignored). Real environment variables override t
 | `DB_PASSWORD` | yes | MySQL password |
 | `LLM_CHAT_URL` | yes | Full URL of the Ollama chat endpoint, ending in `/api/chat` |
 | `LLM_API_KEY` | no | Sent as a bearer token if the endpoint needs one |
+| `AUTH_EXPOSE_RESET_TOKEN` | no (default `true`) | Return the reset token in the forgot-password response (demo without email) |
 
 The model, timeout (120 s), retries (3), concurrency (2) and context size are in
 [application.yml](backend/src/main/resources/application.yml).
@@ -281,8 +292,13 @@ The synthetic samples in [docs/samples](docs/samples) are made up and contain no
 
 ## Security and privacy
 
-- **Authentication is intentionally out of scope; production would add JWT with role claims** (applicant and
-  recruiter).
+- **Optional accounts.** Passwords are hashed with salted PBKDF2-HMAC-SHA256 (210 000 iterations, JDK only).
+  Login returns a random 256-bit token; only its SHA-256 hash is stored, and it expires after 7 days. Logout
+  deletes it, and a password reset signs the user out everywhere. Unknown emails and wrong passwords get the same
+  error, and "forgot password" answers the same way whether or not the email exists.
+- **Password reset without email.** There is no mail server in this demo, so with `AUTH_EXPOSE_RESET_TOKEN=true`
+  (the default) the forgot-password response carries the one-time reset token (valid 30 minutes) and the web app
+  shows the reset link. Set it to `false` wherever real email delivery is added.
 - Secrets (database password, model URL and key) live only in `backend/.env`, which is git-ignored;
   `.env.example` has empty values. The API never returns them and the browser never talks to the model.
 - Uploads are checked by extension, magic bytes and size (5 MB); text is capped (12 000 characters for a CV, 8 000
@@ -298,7 +314,8 @@ The synthetic samples in [docs/samples](docs/samples) are made up and contain no
 
 ## Known limitations
 
-- No authentication, users or rate limiting (see above).
+- No rate limiting on login, and no roles: any user can open both workspaces.
+- Results are reachable by anyone who has their id (ids are random); history only lists them per user.
 - Scanned PDFs have no text layer and are rejected with `EMPTY_TEXT`; there is no OCR.
 - Model calls run inside the HTTP request. A slow model can make a request take minutes; there is no job queue.
 - Skill matching uses a built-in dictionary of about 200 skills with aliases plus whole-word text search. Skills
