@@ -254,7 +254,7 @@ For a JD the profile is
 2–10 unique CVs. Response (also returned by `GET /{id}`):
 
 ```json
-{ "evaluationId": "eva_55", "jdTitle": "Senior Backend Engineer",
+{ "evaluationId": "eva_55", "jdDocumentId": "doc_jd", "jdTitle": "Senior Backend Engineer",
   "ranking": [ { "rank": 1, "candidateId": "doc_a", "name": "Candidate A", "finalScore": 82,
       "deterministicScore": 80.5, "llmScore": 85, "requiredMatched": 7, "requiredTotal": 8, "years": 6,
       "matchedRequired": ["Python"], "missingRequired": ["AWS"],

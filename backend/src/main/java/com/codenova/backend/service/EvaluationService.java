@@ -138,7 +138,7 @@ public class EvaluationService {
         }
 
         String id = Ids.newId("eva");
-        EvaluationResponse response = new EvaluationResponse(id, title(jd), ranking, matrix, recommendation,
+        EvaluationResponse response = new EvaluationResponse(id, jdDoc.getId(), title(jd), ranking, matrix, recommendation,
                 meta.withWarnings(warnings));
         String source = "cache".equals(meta.source()) ? "llm" : meta.source();
         evaluations.save(new Evaluation(id, jdDoc.getId(), json.write(response), source));
@@ -241,7 +241,6 @@ public class EvaluationService {
         Map<String, Object> match = new LinkedHashMap<>();
         match.put("requiredMatched", c.facts().matchedRequired());
         match.put("requiredMissing", c.facts().missingRequired());
-        match.put("score", c.facts().deterministicScore());
         Map<String, Object> entry = new LinkedHashMap<>();
         entry.put("candidateId", c.facts().candidateId());
         entry.put("years", c.cv().totalYearsExperience());
@@ -278,7 +277,8 @@ public class EvaluationService {
     private static String named(String text, Map<String, String> names) {
         String result = text;
         for (Map.Entry<String, String> e : names.entrySet()) {
-            result = result.replaceAll("(?<![A-Za-z0-9_])" + Pattern.quote(e.getKey()) + "(?![A-Za-z0-9_])",
+            // "candidate <id>" becomes just the name, not "Candidate <name>".
+            result = result.replaceAll("(?<![A-Za-z0-9_])(?:(?i:candidate)\\s+)?" + Pattern.quote(e.getKey()) + "(?![A-Za-z0-9_])",
                     Matcher.quoteReplacement(e.getValue()));
         }
         return result;
