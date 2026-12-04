@@ -95,7 +95,7 @@ class GraphServiceTest {
         service = new GraphService(evaluationService, evaluations, documents, extraction, llm,
                 new SkillMatcher(dictionary), dictionary, json);
 
-        when(evaluationService.get("eva_1")).thenReturn(new EvaluationResponse("eva_1", "Senior Backend Engineer",
+        when(evaluationService.get("eva_1")).thenReturn(new EvaluationResponse("eva_1", "doc_jd", "Senior Backend Engineer",
                 List.of(ranked(1, "doc_a", "Candidate A"), ranked(2, "doc_b", "Candidate B"),
                         ranked(3, "doc_c", "Candidate C")),
                 List.of(), null, Meta.llm(1, 3000)));

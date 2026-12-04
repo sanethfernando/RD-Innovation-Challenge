@@ -44,7 +44,7 @@ class ApplicantControllerTest {
     RoadmapService roadmaps;
 
     private static AnalysisResponse response() {
-        return new AnalysisResponse("ana_1", "Senior Backend Engineer", 54, "Solid Python",
+        return new AnalysisResponse("ana_1", "doc_cv", "doc_jd", "Senior Backend Engineer", 54, "Solid Python",
                 List.of(new HaveItem("Python", "skill", "Django", "strong")),
                 List.of(new MissingItem("AWS", "skill", "required", "high", "No cloud")),
                 new ExperienceGap(5.0, 4.0), Meta.llm(1, 1000));

@@ -52,7 +52,7 @@ class RoadmapServiceTest {
         llm = mock(LlmService.class);
         roadmaps = mock(RoadmapRepository.class);
         service = new RoadmapService(analyses, llm, roadmaps, new RoadmapSlots(), new FallbackRoadmap(), json);
-        when(analyses.get("ana_1")).thenReturn(new AnalysisResponse("ana_1", "Senior Backend Engineer", 60,
+        when(analyses.get("ana_1")).thenReturn(new AnalysisResponse("ana_1", "doc_cv", "doc_jd", "Senior Backend Engineer", 60,
                 "Strong Python, no cloud.",
                 List.of(new HaveItem("Python", "skill", "Django", "strong")),
                 List.of(new MissingItem("Kafka", "skill", "preferred", "low", "none"),

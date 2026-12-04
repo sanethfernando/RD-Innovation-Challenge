@@ -45,7 +45,7 @@ class RecruiterControllerTest {
         Map<String, Boolean> has = new LinkedHashMap<>();
         has.put("doc_a", true);
         has.put("doc_b", false);
-        return new EvaluationResponse("eva_1", "Senior Backend Engineer",
+        return new EvaluationResponse("eva_1", "doc_jd", "Senior Backend Engineer",
                 List.of(new RankedCandidate(1, "doc_a", "Candidate A", 82, 80.5, 85, 3, 3, 6.0, List.of("Python"),
                         List.of(), List.of("Strong"), List.of("Weak"), "Good")),
                 List.of(new MatrixRow("Python", "required", false, has)),

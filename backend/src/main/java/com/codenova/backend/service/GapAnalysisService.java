@@ -91,7 +91,7 @@ public class GapAnalysisService {
         int score = matchScore(result, cv, cvText, jd);
         String summary = result.summary().isBlank() ? defaultSummary(result, jd) : result.summary();
         String id = Ids.newId("ana");
-        AnalysisResponse response = new AnalysisResponse(id, title(jd), score, summary, result.have(), result.missing(),
+        AnalysisResponse response = new AnalysisResponse(id, cvDoc.getId(), jdDoc.getId(), title(jd), score, summary, result.have(), result.missing(),
                 new ExperienceGap(jd.minYearsExperience(), cv.totalYearsExperience()), meta.withWarnings(warnings));
         String source = "cache".equals(meta.source()) ? "llm" : meta.source();
         analyses.save(new Analysis(id, cvDoc.getId(), jdDoc.getId(), score, json.write(response), source));

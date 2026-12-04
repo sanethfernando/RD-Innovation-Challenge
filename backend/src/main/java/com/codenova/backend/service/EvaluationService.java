@@ -138,7 +138,7 @@ public class EvaluationService {
         }
 
         String id = Ids.newId("eva");
-        EvaluationResponse response = new EvaluationResponse(id, title(jd), ranking, matrix, recommendation,
+        EvaluationResponse response = new EvaluationResponse(id, jdDoc.getId(), title(jd), ranking, matrix, recommendation,
                 meta.withWarnings(warnings));
         String source = "cache".equals(meta.source()) ? "llm" : meta.source();
         evaluations.save(new Evaluation(id, jdDoc.getId(), json.write(response), source));
