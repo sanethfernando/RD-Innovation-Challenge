@@ -278,7 +278,7 @@ public class EvaluationService {
         String result = text;
         for (Map.Entry<String, String> e : names.entrySet()) {
             // "candidate <id>" becomes just the name, not "Candidate <name>".
-            result = result.replaceAll("(?<![A-Za-z0-9_])(?:(?i:candidate)\s+)?" + Pattern.quote(e.getKey()) + "(?![A-Za-z0-9_])",
+            result = result.replaceAll("(?<![A-Za-z0-9_])(?:(?i:candidate)\\s+)?" + Pattern.quote(e.getKey()) + "(?![A-Za-z0-9_])",
                     Matcher.quoteReplacement(e.getValue()));
         }
         return result;
