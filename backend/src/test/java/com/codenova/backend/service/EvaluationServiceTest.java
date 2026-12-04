@@ -264,7 +264,7 @@ class EvaluationServiceTest {
                 .contains("\nCANDIDATES (JSON array; \"match\" is a deterministic exact-skill match computed by our system):\n")
                 .contains("{\"candidateId\":\"doc_a\",\"years\":6.0,\"skills\":[\"Python\",\"Java\",\"AWS\",\"Docker\"],"
                         + "\"recentTitles\":[\"Engineer\"],\"education\":[\"BSc\"],"
-                        + "\"match\":{\"requiredMatched\":[\"Python\",\"Java\",\"AWS\"],\"requiredMissing\":[],\"score\":100.0}}")
+                        + "\"match\":{\"requiredMatched\":[\"Python\",\"Java\",\"AWS\"],\"requiredMissing\":[]}}")
                 .doesNotContain("Candidate A");
         assertThat(p.indexOf("\"doc_a\"")).isLessThan(p.indexOf("\"doc_b\""));
     }

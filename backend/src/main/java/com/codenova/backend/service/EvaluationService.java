@@ -241,7 +241,6 @@ public class EvaluationService {
         Map<String, Object> match = new LinkedHashMap<>();
         match.put("requiredMatched", c.facts().matchedRequired());
         match.put("requiredMissing", c.facts().missingRequired());
-        match.put("score", c.facts().deterministicScore());
         Map<String, Object> entry = new LinkedHashMap<>();
         entry.put("candidateId", c.facts().candidateId());
         entry.put("years", c.cv().totalYearsExperience());
