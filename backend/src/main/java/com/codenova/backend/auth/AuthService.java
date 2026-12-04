@@ -10,6 +10,7 @@ import com.codenova.backend.dto.auth.ResetPasswordRequest;
 import com.codenova.backend.entity.AuthSession;
 import com.codenova.backend.entity.PasswordReset;
 import com.codenova.backend.entity.UserAccount;
+import com.codenova.backend.entity.UserRole;
 import com.codenova.backend.error.ApiException;
 import com.codenova.backend.error.ErrorCode;
 import com.codenova.backend.repository.AuthSessionRepository;
@@ -71,7 +72,7 @@ public class AuthService {
             throw new ApiException(ErrorCode.EMAIL_TAKEN, "An account with this email already exists.");
         }
         UserAccount user = users.save(new UserAccount(Ids.newId("usr"), email, request.name().strip(),
-                hasher.hash(request.password()), clock.instant()));
+                hasher.hash(request.password()), clock.instant(), request.role()));
         return startSession(user);
     }
 
@@ -103,6 +104,13 @@ public class AuthService {
 
     public AuthUser requireUser(String authorization) {
         return currentUser(authorization).orElseThrow(() -> unauthorized("Please log in."));
+    }
+
+    /** Guests pass; a logged-in user may only use the workspace of their own role. */
+    public void requireRole(String authorization, UserRole role) {
+        if (currentUser(authorization).filter(user -> user.role() != role).isPresent()) {
+            throw new ApiException(ErrorCode.FORBIDDEN, "Your account does not have access to this workspace.");
+        }
     }
 
     public ForgotPasswordResponse forgotPassword(String email) {
@@ -137,7 +145,7 @@ public class AuthService {
     }
 
     private static AuthUser view(UserAccount user) {
-        return new AuthUser(user.getId(), user.getEmail(), user.getName());
+        return new AuthUser(user.getId(), user.getEmail(), user.getName(), user.getRole());
     }
 
     private static Optional<String> token(String authorization) {

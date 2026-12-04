@@ -1,5 +1,6 @@
 package com.codenova.backend.auth;
 
+import com.codenova.backend.entity.UserRole;
 import com.codenova.backend.dto.auth.AuthResponse;
 import com.codenova.backend.dto.auth.ForgotPasswordResponse;
 import com.codenova.backend.dto.auth.LoginRequest;
@@ -169,5 +170,16 @@ class AuthServiceTest {
         assertThat(hasher.hash("secret-pass")).isNotEqualTo(hash);
         assertThat(hasher.verify("x", "garbage")).isFalse();
         assertThat(hasher.verify("x", null)).isFalse();
+    }
+
+    @Test
+    void aLoggedInUserMayOnlyUseTheirOwnWorkspace() {
+        String bearer = "Bearer " + service.register(
+                new RegisterRequest("R", "r@example.com", "correct-horse", UserRole.RECRUITER)).token();
+
+        service.requireRole(bearer, UserRole.RECRUITER);
+        service.requireRole(null, UserRole.APPLICANT);
+        assertThatThrownBy(() -> service.requireRole(bearer, UserRole.APPLICANT))
+                .isInstanceOf(ApiException.class);
     }
 }

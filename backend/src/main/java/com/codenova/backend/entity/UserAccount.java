@@ -2,6 +2,8 @@ package com.codenova.backend.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
@@ -28,15 +30,22 @@ public class UserAccount {
     @Column(nullable = false)
     private Instant createdAt;
 
+    /** Nullable so accounts created before roles existed still load; they count as applicants. */
+    @Enumerated(EnumType.STRING)
+    @Column(length = 16)
+    private UserRole role;
+
     protected UserAccount() {
     }
 
-    public UserAccount(String id, String email, String name, String passwordHash, Instant createdAt) {
+    public UserAccount(String id, String email, String name, String passwordHash, Instant createdAt,
+                       UserRole role) {
         this.id = id;
         this.email = email;
         this.name = name;
         this.passwordHash = passwordHash;
         this.createdAt = createdAt;
+        this.role = role;
     }
 
     public String getId() { return id; }
@@ -45,4 +54,5 @@ public class UserAccount {
     public String getPasswordHash() { return passwordHash; }
     public void setPasswordHash(String passwordHash) { this.passwordHash = passwordHash; }
     public Instant getCreatedAt() { return createdAt; }
+    public UserRole getRole() { return role == null ? UserRole.APPLICANT : role; }
 }
